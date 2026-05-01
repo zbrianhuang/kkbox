@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+    <title>Timed Music Player</title>
+    <style>
+        .player-btn {
+            padding: 15px 25px;
+            font-size: 18px;
+            background-color: #20d5fe;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .player-btn:disabled {
+            background-color: #ccc;
+        }
+        #player-container {
+            /*lowk horrenodus */
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <h1>KKBOX Timed Preview</h1>
+    <button id="playBtn" class="player-btn">Play for 10 Seconds</button>
+    <p id="status"></p>
+
+    <div id="player-container"></div>
+
+<script>
+    const playBtn = document.getElementById('playBtn');
+    const container = document.getElementById('player-container');
+    const statusText = document.getElementById('status');
+    
+    const DURATION = 10000; 
+    const TRACK_ID = "CmTbD32FtBWGoyIcAQ";
+
+    playBtn.addEventListener('click', () => {
+        playBtn.disabled = true;
+        statusText.innerText = "Loading song...";
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://widget.kkbox.com/v1/?id=${TRACK_ID}&type=song&terr=tw&autoplay=true`;
+        iframe.allow = "autoplay";
+        
+        iframe.onload = () => {
+            statusText.innerText = "Listening...";
+            
+            setTimeout(() => {
+                stopMusic();
+            }, DURATION);
+        };
+
+        container.appendChild(iframe);
+    });
+
+    function stopMusic() {
+        container.innerHTML = "";
+        playBtn.disabled = false;
+        statusText.innerText = "Time's up! Who is the artist?";
+    }
+</script>
+</body>
+</html>
