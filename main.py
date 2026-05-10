@@ -46,7 +46,7 @@ def search_artist(token: str , query: str):
     response = requests.get(url, headers=headers, params=params)
 
     # print n out
-    n = 5
+    n = 0
     artists = response.json()['artists']
     for i in range(n):
         print((artists['data'][i]['name'],artists['data'][i]['id']))
@@ -56,8 +56,9 @@ def search_artist(token: str , query: str):
     else:
         print(f"Search Error {response.status_code}: {response.text}")
         return None
-def get_top_songs(token, artist_id):
+def get_top_songs(token, artist_id) -> [(str,str)]:
     url = f"https://api.kkbox.com/v1.1/artists/{artist_id}/top-tracks"
+    output = []
 
     headers = {
         "Authorization": f"Bearer {token}",
@@ -72,18 +73,24 @@ def get_top_songs(token, artist_id):
     response = requests.get(url, headers=headers, params=params)
 
     if response.status_code == 200:
-        return response.json()
+        song_lst = response.json()['data']
+        for song in song_lst:
+            output.append((song['id'],song['name']))
+        return output
     else:
         print(f"Error fetching top tracks: {response.status_code}")
         return None
 
+def put(artist_id,data):
+    return
+
 
 access_token = get_token()
 
-(name, artist_id)= search_artist(access_token, "john mayer")
+(name, artist_id)= search_artist(access_token, "jay chou")
 
 
-print(get_top_songs(access_token, artist_id))
+top_songs = get_top_songs(access_token, artist_id)
 
 
 
