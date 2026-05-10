@@ -2,6 +2,8 @@ import requests
 
 import os
 from dotenv import load_dotenv
+from db import DynamoDBHandler
+
 
 load_dotenv()
 
@@ -81,8 +83,10 @@ def get_top_songs(token, artist_id) -> [(str,str)]:
         print(f"Error fetching top tracks: {response.status_code}")
         return None
 
-def put(artist_id,data):
-    return
+
+def put(artist_id, artist_name, top_songs):
+    db = DynamoDBHandler()
+    db.save_artist_top_songs(artist_id, artist_name, top_songs)
 
 
 access_token = get_token()
@@ -91,6 +95,9 @@ access_token = get_token()
 
 
 top_songs = get_top_songs(access_token, artist_id)
+
+if artist_id and top_songs:
+    put(artist_id, name, top_songs)
 
 
 
